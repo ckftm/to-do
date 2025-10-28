@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To‑Do</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app" aria-labelledby="app-title">
+    <h1 id="app-title">To‑Do</h1>
+
+    <form id="todo-form" autocomplete="off">
+      <label class="visually-hidden" for="todo-input">할 일 입력</label>
+      <input id="todo-input" type="text" placeholder="할 일을 입력하고 Enter" maxlength="200" />
+      <button type="submit" aria-label="추가">추가</button>
+    </form>
+
+    <section class="controls" aria-label="필터 및 정리">
+      <div class="filters" role="tablist" aria-label="필터">
+        <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">전체</button>
+        <button class="filter" data-filter="active" role="tab" aria-selected="false">활성</button>
+        <button class="filter" data-filter="completed" role="tab" aria-selected="false">완료</button>
+      </div>
+      <button id="clear-completed" class="secondary">완료 모두 삭제</button>
+    </section>
+
+    <ul id="todo-list" aria-label="할 일 목록"></ul>
+
+    <footer class="status" aria-live="polite">
+      <span id="items-left">0</span>개 남음
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+  <noscript>이 앱을 사용하려면 JavaScript가 필요합니다.</noscript>
+  <span class="visually-hidden" id="sr-update" aria-live="polite"></span>
+  <span class="visually-hidden" id="sr-errors" aria-live="assertive"></span>
+</body>
+</html>
+
